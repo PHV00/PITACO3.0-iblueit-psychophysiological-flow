@@ -1,3 +1,32 @@
+# I Blue It 5.0 — extensão PITACO 3.0
+
+## Contribuições da extensão
+
+- Leitura USB/serial direta do PITACO; monitor Python opcional.
+- Processamento de PPG, G1, BPM, SpO₂ DEMO, HUD e diagnósticos de contato/fila.
+- Integração experimental ao Mixer/DeepDDA; modelo ONNX herdado, sem novo treinamento com a SpO₂.
+- A main possui os logs `[PPG-DIAG]`, com G1_PASS/G1_REJECT. A captura persistente ponta a ponta foi desenvolvida na [PR #14](https://github.com/PHV00/PITACO3.0-iblueit-psychophysiological-flow/pull/14), fechada sem merge; não é condição para a observabilidade.
+
+## Execução e testes
+
+1. Abra o projeto com Unity 2022.3.4f1, conforme `ProjectSettings/ProjectVersion.txt`.
+2. Conecte o PITACO por USB, feche outros consumidores da porta serial e confira a COM e a cena do ensaio.
+3. Observe Console e HUD. No Unity Test Runner (Edit Mode), execute os testes de processamento em `Assets/_Game/Scripts/Editor/Unit Tests/`. Há também `Assets/Editor/PpgCriticalHardeningSmokeTests.cs`.
+
+[Consolidação PPG/HUD/DeepDDA](docs/marcos/CONSOLIDACAO_PITACO24_UNITY_PPG_DEEPDDA_HUD_2026-11-22.md) · [Documentação](docs/) · [Execução integrada](https://github.com/PHV00/RFC-IBlueIt-Pitaco3.0-Multimodal/blob/main/docs/EXECUCAO.md)
+
+## Ecossistema, autoria e documentação
+
+A extensão PITACO 3.0 integra o projeto de pesquisa original [UDESC-LARVA](https://github.com/UDESC-LARVA), cujas contribuições e propriedade intelectual são preservadas. A oximetria SpO₂ DEMO é experimental, não calibrada e sem finalidade clínica.
+
+[Portal e RFC](https://github.com/PHV00/RFC-IBlueIt-Pitaco3.0-Multimodal) · [Arquitetura](https://github.com/PHV00/RFC-IBlueIt-Pitaco3.0-Multimodal/blob/main/docs/ARQUITETURA.md) · [Observabilidade](https://github.com/PHV00/RFC-IBlueIt-Pitaco3.0-Multimodal/blob/main/docs/OBSERVABILIDADE.md) · [Firmware](https://github.com/PHV00/PITACO-V3.0-FRIMEWARE) · [Backend](https://github.com/PHV00/PITACO3.0-iblueit-server-side) · [Unity](https://github.com/PHV00/PITACO3.0-iblueit-psychophysiological-flow) · [Frontend](https://github.com/PHV00/PITACO3.0-iblueit-health-Infocharts).
+
+## Licenciamento
+
+[MIT](LICENSE) limitada às contribuições autorais licenciáveis da extensão; código e assets herdados não são relicenciados. A ausência de licença explícita na origem não concede autorização de redistribuição. Avisos de terceiros permanecem em vigor.
+
+---
+## Documentação original do I Blue It (referência histórica)
 
 # IBLUEIT 5.0 FLOW PSICOFISIOLÓGICO 🐬
 
