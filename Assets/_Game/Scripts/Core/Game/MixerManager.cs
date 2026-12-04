@@ -71,7 +71,8 @@ namespace Ibit.Core.Game
                     ? oximetryBridge.GetLegacyRulesSnapshot()
                     : CurrentOximetry;
 
-                FusionManager(Player.sensorValuePitaco, Player.sensorValueMano,
+                // Presentation branch: only movement receives the relative PITACO signal.
+                FusionManager(scp.IsConnected ? Player.DemoVisualPitacoPressure : 0f, Player.sensorValueMano,
                     Player.sensorValueCinta,
                     CurrentOximetry.HasSpO2
                         ? (float)CurrentOximetry.SpO2Percent.Value : 0f,
