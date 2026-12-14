@@ -15,9 +15,7 @@ namespace Ibit.Plataform
             if (scp.IsConnected)
             {
 
-                var f = Parsers.Float(msg);
-
-                f = f < -Pacient.Loaded.PitacoThreshold || f > Pacient.Loaded.PitacoThreshold ? f : 0f;
+                var f = GetDemoVisualPitacoPressure(Parsers.Float(msg));
 
                 this.animator.Play(f < 0 ? "Dolphin-Jump" : "Dolphin-Move");
             }

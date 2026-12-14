@@ -38,6 +38,28 @@ namespace Ibit.Plataform
 
         //IMPORTANT Valores principais colhidos dos dispositivos:
         public static float sensorValuePitaco;
+
+        // PRESENTATION ONLY: relative pressure for movement/animation, not physiology.
+        [SerializeField] private bool demoPitacoOffsetEnabled = true;
+        [SerializeField] private float demoRestingPressure = -135f;
+        [SerializeField] private float demoDeadband = 15f;
+        private static float demoVisualPitacoPressure;
+        private static float demoVisualPitacoLastSample = float.NegativeInfinity;
+        private static float demoVisualPitacoTimeout = 2f;
+
+        public static float DemoVisualPitacoPressure =>
+            Time.unscaledTime - demoVisualPitacoLastSample <= demoVisualPitacoTimeout
+                ? demoVisualPitacoPressure : 0f;
+
+        private float GetDemoVisualPitacoPressure(float rawPressure)
+        {
+            if (!demoPitacoOffsetEnabled)
+                return Mathf.Abs(rawPressure) > Pacient.Loaded.PitacoThreshold ? rawPressure : 0f;
+
+            float relativePressure = rawPressure - demoRestingPressure;
+            return Mathf.Abs(relativePressure) > Mathf.Max(0f, demoDeadband)
+                ? relativePressure : 0f;
+        }
         public static float sensorValueMano;
         public static float sensorValueCinta;
         public static float sensorValueOxiSPO;
@@ -166,6 +188,9 @@ namespace Ibit.Plataform
 
         private void OnEnable()
         {
+            demoVisualPitacoPressure = 0f;
+            demoVisualPitacoLastSample = float.NegativeInfinity;
+
             // Taxa de amostragem do "Tratamento de Sinais" por minuto do Pitaco
             SignalSamplesRatePitaco = SignalTreatmentDb.LoadSignalParameters("P");
             timeBetweenSamplesPitaco = 60 / SignalSamplesRatePitaco;  // 60 segundos / amostragem desejada = tempo de intervalo entre cada amostra do sinal
@@ -192,7 +217,14 @@ namespace Ibit.Plataform
             if (Time.time > currenttimePitaco + timeBetweenSamplesPitaco) // Executa a quantidade de leituras escolhida pelo usuário no arquivo "_signalTreatment.csv" por minuto.
             { 
                 sensorValuePitaco = 0f;
-                sensorValuePitaco = Parsers.Float(msg);
+                float rawPressure = Parsers.Float(msg);
+                sensorValuePitaco = rawPressure;
+                // Keep the original signal for adaptation and physiological data.
+                demoVisualPitacoPressure = GetDemoVisualPitacoPressure(rawPressure);
+                demoVisualPitacoLastSample = Time.unscaledTime;
+                demoVisualPitacoTimeout = timeBetweenSamplesPitaco > 0f &&
+                    !float.IsInfinity(timeBetweenSamplesPitaco)
+                    ? Mathf.Max(2f, timeBetweenSamplesPitaco * 3f) : 2f;
                 sensorValuePitaco = sensorValuePitaco < -Pacient.Loaded.PitacoThreshold || sensorValuePitaco > Pacient.Loaded.PitacoThreshold ? sensorValuePitaco : 0f;
 
                 currenttimePitaco = Time.time; // currenttimePitaco é atualizado para o tempo atual (Time.time é um contador de segundos que começa quando o jogo é executado)
